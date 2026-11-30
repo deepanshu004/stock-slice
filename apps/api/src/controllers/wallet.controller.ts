@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
-import { topUpSchema } from "../schemas/wallet.schema.js";
-import type { AccountService } from "../services/account.service.js";
+import { topUpSchema } from "../schemas/index.js";
+import type { AccountService } from "../services/index.js";
 
 export class WalletController {
   constructor(private readonly accountService: AccountService) {}

@@ -147,9 +147,9 @@ apps/api/src/
 
 Keep resource routes and controllers in separate `*.routes.ts` and `*.controller.ts` files, with orchestration in `*.service.ts` files where needed. Controllers parse requests through schemas and call services; services use domain functions and stores. HTTP request/response concerns stay in controllers, middleware, and handlers, while domain logic and stores remain independent of Express.
 
-`createApp({ config, orderStore, portfolioStore, accountStore })` accepts dependencies for testing or alternate configuration. Each call creates fresh default stores and its own rate limiters, so tests can isolate application state without accessing private store fields. `app.ts` exports the assembled application; `server.ts` owns the listener. Tests stay beside the code they exercise as `*.test.ts` files. The API's `tsconfig.build.json` excludes tests from compilation for production, while `tsconfig.json` includes them for typechecking.
+`createApp({ config, orderStore, portfolioStore, accountStore })` accepts dependencies for testing or alternate configuration. Each call creates fresh default stores and its own rate limiters, so tests can isolate application state without accessing private store fields. `app.ts` exports the assembled application; `server.ts` owns the listener. Modules with tests have their own folder, for example `schemas/order/order.schema.ts` and `schemas/order/order.schema.test.ts`. Layer-level `index.ts` files expose public exports; files within a layer import sibling modules directly to avoid circular barrel imports. Standalone modules remain directly inside their layer. Application entry points remain at the source root. The API's `tsconfig.build.json` excludes tests from compilation for production, while `tsconfig.json` includes them for typechecking.
 
-In the frontend, `src/hooks/useTradingDesk.ts` owns account loading and trading actions; `src/components/` contains the order form, wallet funding dialog, and owned-stock controls. `App.tsx` assembles the dashboard, and `src/api.ts` handles HTTP requests.
+In the frontend, `src/hooks/useTradingDesk.ts` owns account loading and trading actions; `src/components/` contains the order form, wallet funding dialog, and owned-stock controls. `src/app/App.tsx` assembles the dashboard, and `src/api.ts` handles HTTP requests.
 
 ## API
 

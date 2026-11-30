@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { shareQuantityUnits } from "../domain/share-quantity.js";
-import { portfolioSchema } from "./portfolio.schema.js";
-import { moneyAmountSchema } from "./money.schema.js";
+import { shareQuantityUnits } from "../../domain/index.js";
+import { portfolioSchema } from "../portfolio.schema.js";
+import { moneyAmountSchema } from "../money.schema.js";
 
 const simulationDateSchema = z.iso.date("Test order date must be a valid calendar date in YYYY-MM-DD format").optional();
 

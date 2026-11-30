@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, Minus, Plus } from "lucide-react";
 import type { Position } from "../types";
-import { currency, formatQuantity } from "../utils/format";
+import { currency, formatQuantity } from "../utils/index";
 
 interface SellHoldingsProps {
   positions: Position[];

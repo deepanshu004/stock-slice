@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import type { BuyOrderInput } from "../types/order.js";
-import { AccountStore } from "../store/account-store.js";
-import { OrderStore } from "../store/order-store.js";
+import type { BuyOrderInput } from "../../types/index.js";
+import { AccountStore, OrderStore } from "../../store/index.js";
 import { AccountService } from "./account.service.js";
-import { OrderService } from "./order.service.js";
+import { OrderService } from "../order.service.js";
 
 function setup(precision = 3) {
   const accountStore = new AccountStore();

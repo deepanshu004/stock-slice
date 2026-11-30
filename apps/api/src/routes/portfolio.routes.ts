@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { PortfolioController } from "../controllers/portfolio.controller.js";
-import type { PortfolioService } from "../services/portfolio.service.js";
+import { PortfolioController } from "../controllers/index.js";
+import type { PortfolioService } from "../services/index.js";
 
 export function createPortfolioRouter(portfolioService: PortfolioService): Router {
   const router = Router();

@@ -1,4 +1,4 @@
-import type { Order } from "../types/order.js";
+import type { Order } from "../types/index.js";
 
 export class OrderStore {
   private readonly orders = new Map<string, Order>();

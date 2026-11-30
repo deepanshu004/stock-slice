@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { DateTime } from "luxon";
-import type { CreateOrderInput, Order, OrderAllocation, SharePrecision } from "../types/order.js";
+import type { CreateOrderInput, Order, OrderAllocation, SharePrecision } from "../../types/index.js";
 
 export function nextMarketOpen(now: Date): string {
   const localNow = DateTime.fromJSDate(now, { zone: "utc" }).setZone("America/New_York");

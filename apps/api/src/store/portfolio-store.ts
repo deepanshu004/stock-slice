@@ -1,4 +1,4 @@
-import type { Portfolio } from "../types/portfolio.js";
+import type { Portfolio } from "../types/index.js";
 
 export class PortfolioStore {
   private readonly portfolios = new Map<string, Portfolio>();

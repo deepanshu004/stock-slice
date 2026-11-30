@@ -1,6 +1,6 @@
 import { Plus, Wallet as WalletIcon } from "lucide-react";
 import type { Wallet } from "../types";
-import { currency } from "../utils/format";
+import { currency } from "../utils/index";
 
 interface WalletMetricProps {
   wallet: Wallet | null;

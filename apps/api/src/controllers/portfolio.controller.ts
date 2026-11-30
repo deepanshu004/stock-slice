@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
-import { portfolioSchema } from "../schemas/portfolio.schema.js";
-import type { PortfolioService } from "../services/portfolio.service.js";
+import { portfolioSchema } from "../schemas/index.js";
+import type { PortfolioService } from "../services/index.js";
 
 export class PortfolioController {
   constructor(private readonly portfolioService: PortfolioService) {}

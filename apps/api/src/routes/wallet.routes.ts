@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { WalletController } from "../controllers/wallet.controller.js";
-import { createTopUpRateLimiter } from "../middleware/top-up-rate-limit.js";
-import type { AccountService } from "../services/account.service.js";
+import { WalletController } from "../controllers/index.js";
+import { createTopUpRateLimiter } from "../middleware/index.js";
+import type { AccountService } from "../services/index.js";
 
 export function createWalletRouter(accountService: AccountService): Router {
   const router = Router();

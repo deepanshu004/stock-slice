@@ -1,6 +1,6 @@
 import { ArrowDownToLine, ArrowUpRight, Clock3, RefreshCw } from "lucide-react";
 import type { Order } from "../types";
-import { currency, formatDate } from "../utils/format";
+import { currency, formatDate } from "../utils/index";
 
 interface OrderHistoryProps {
   orders: Order[];

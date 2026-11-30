@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ArrowDownToLine, ArrowUpRight, CalendarDays, ShieldCheck } from "lucide-react";
-import type { TradingDesk } from "../hooks/useTradingDesk";
-import { currency } from "../utils/format";
+import type { TradingDesk } from "../hooks/index";
+import { currency } from "../utils/index";
 import { BuyPortfolioFields } from "./BuyPortfolioFields";
 import { SellHoldings } from "./SellHoldings";
 

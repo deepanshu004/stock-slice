@@ -1,8 +1,6 @@
 import { Router } from "express";
-import type { AppConfig } from "../config/env.js";
-import type { OrderService } from "../services/order.service.js";
-import type { PortfolioService } from "../services/portfolio.service.js";
-import type { AccountService } from "../services/account.service.js";
+import type { AppConfig } from "../config/index.js";
+import type { OrderService, PortfolioService, AccountService } from "../services/index.js";
 import { createConfigRouter } from "./config.routes.js";
 import { createHealthRouter } from "./health.routes.js";
 import { createOrderRouter } from "./order.routes.js";

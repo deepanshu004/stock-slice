@@ -2,8 +2,8 @@ import type { Express } from "express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
-import { config } from "./config/env.js";
-import { OrderStore } from "./store/order-store.js";
+import { config } from "./config/index.js";
+import { OrderStore } from "./store/index.js";
 
 const orderRequest = {
   type: "BUY",

@@ -1,8 +1,7 @@
-import type { AccountPosition, Position, TopUpInput, Wallet } from "../types/account.js";
-import type { Order, SellOrderInput, SharePrecision } from "../types/order.js";
-import { shareQuantityUnits } from "../domain/share-quantity.js";
-import { HttpError } from "../errors/http-error.js";
-import type { AccountStore } from "../store/account-store.js";
+import type { AccountPosition, Position, TopUpInput, Wallet, Order, SellOrderInput, SharePrecision } from "../../types/index.js";
+import { shareQuantityUnits } from "../../domain/index.js";
+import { HttpError } from "../../errors/index.js";
+import type { AccountStore } from "../../store/index.js";
 
 export class AccountService {
   private readonly scale: number;

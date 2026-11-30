@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
-import { createPlaceOrderSchema } from "../schemas/order.schema.js";
-import type { OrderService } from "../services/order.service.js";
+import { createPlaceOrderSchema } from "../schemas/index.js";
+import type { OrderService } from "../services/index.js";
 
 export class OrderController {
   private readonly schema;

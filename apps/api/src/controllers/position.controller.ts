@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { AccountService } from "../services/account.service.js";
+import type { AccountService } from "../services/index.js";
 
 export class PositionController {
   constructor(private readonly accountService: AccountService) {}

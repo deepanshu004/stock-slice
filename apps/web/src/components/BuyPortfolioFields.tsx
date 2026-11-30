@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, Plus, Trash2 } from "lucide-react";
-import type { TradingDesk } from "../hooks/useTradingDesk";
-import { currency } from "../utils/format";
+import type { TradingDesk } from "../hooks/index";
+import { currency } from "../utils/index";
 
 export function BuyPortfolioFields({ desk }: { desk: TradingDesk }) {
   const { holdings, allocationTotal, config, portfolios, portfolioName, amount, busy } = desk;

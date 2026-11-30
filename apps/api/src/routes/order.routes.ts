@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { OrderController } from "../controllers/order.controller.js";
-import { createOrderRateLimiter } from "../middleware/order-rate-limit.js";
-import type { OrderService } from "../services/order.service.js";
+import { OrderController } from "../controllers/index.js";
+import { createOrderRateLimiter } from "../middleware/index.js";
+import type { OrderService } from "../services/index.js";
 
 export function createOrderRouter(orderService: OrderService, sharePrecision: number): Router {
   const router = Router();

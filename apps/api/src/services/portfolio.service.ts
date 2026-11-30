@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { CreatePortfolioInput, Portfolio } from "../types/portfolio.js";
-import type { PortfolioStore } from "../store/portfolio-store.js";
+import type { CreatePortfolioInput, Portfolio } from "../types/index.js";
+import type { PortfolioStore } from "../store/index.js";
 
 export class PortfolioService {
   constructor(private readonly store: PortfolioStore) {}

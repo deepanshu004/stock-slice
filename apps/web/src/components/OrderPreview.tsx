@@ -1,6 +1,6 @@
 import { ArrowLeftRight, Check, ChevronDown, Clock3, ShieldCheck } from "lucide-react";
 import type { Order } from "../types";
-import { currency, formatDate } from "../utils/format";
+import { currency, formatDate } from "../utils/index";
 
 export function OrderPreview({ order, precision }: { order: Order | null; precision: number }) {
   const scheduled = order?.status === "SCHEDULED";

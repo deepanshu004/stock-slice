@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { OrderService } from "../services/order.service.js";
+import type { OrderService } from "../services/index.js";
 
 export class HealthController {
   constructor(private readonly orderService: OrderService) {}

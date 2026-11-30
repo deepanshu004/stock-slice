@@ -1,17 +1,12 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import { config, type AppConfig } from "./config/env.js";
-import { errorHandler } from "./handlers/error.handler.js";
-import { cacheControl } from "./middleware/cache-control.js";
-import { requestLogger } from "./middleware/request-logger.js";
+import { config, type AppConfig } from "./config/index.js";
+import { errorHandler } from "./handlers/index.js";
+import { cacheControl, requestLogger } from "./middleware/index.js";
 import { createApiRouter } from "./routes/index.js";
-import { OrderService } from "./services/order.service.js";
-import { PortfolioService } from "./services/portfolio.service.js";
-import { OrderStore } from "./store/order-store.js";
-import { PortfolioStore } from "./store/portfolio-store.js";
-import { AccountStore } from "./store/account-store.js";
-import { AccountService } from "./services/account.service.js";
+import { OrderService, PortfolioService, AccountService } from "./services/index.js";
+import { OrderStore, PortfolioStore, AccountStore } from "./store/index.js";
 
 interface AppDependencies {
   config?: AppConfig;

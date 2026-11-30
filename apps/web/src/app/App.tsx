@@ -2,13 +2,9 @@ import {
   ArrowLeftRight, Check, ChevronDown, CircleAlert,
   RefreshCw, TrendingUp, Wallet,
 } from "lucide-react";
-import { AddMoneyDialog } from "./components/AddMoneyDialog";
-import { OrderHistory } from "./components/OrderHistory";
-import { OrderPreview } from "./components/OrderPreview";
-import { TradeForm } from "./components/TradeForm";
-import { WalletMetric } from "./components/WalletMetric";
-import { useTradingDesk } from "./hooks/useTradingDesk";
-import { currency, formatDate } from "./utils/format";
+import { AddMoneyDialog, OrderHistory, OrderPreview, TradeForm, WalletMetric } from "../components/index";
+import { useTradingDesk } from "../hooks/index";
+import { currency, formatDate } from "../utils/index";
 
 function App() {
   const desk = useTradingDesk();

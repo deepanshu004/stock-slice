@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createOrder, nextMarketOpen } from "./order.js";
-import type { CreateOrderInput } from "../types/order.js";
+import type { CreateOrderInput } from "../../types/index.js";
 
 const validInput: CreateOrderInput = {
   type: "BUY",

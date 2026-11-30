@@ -4,7 +4,7 @@ import {
   savePortfolio, submitOrder, topUpWallet,
 } from "../api";
 import type { ApiConfig, HoldingInput, Order, OrderType, Portfolio, PortfolioInput, Position, Wallet } from "../types";
-import { currency } from "../utils/format";
+import { currency } from "../utils/index";
 
 const initialHoldings: HoldingInput[] = [
   { symbol: "AAPL", allocationPercent: "60", marketPrice: "" },
