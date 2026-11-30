@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { BuyOrderInput } from "../domain/order.js";
+import type { BuyOrderInput } from "../types/order.js";
 import { AccountStore } from "../store/account-store.js";
 import { OrderStore } from "../store/order-store.js";
 import { AccountService } from "./account.service.js";

@@ -1,4 +1,4 @@
-import type { AccountState } from "../domain/account.js";
+import type { AccountState } from "../types/account.js";
 
 function copyState(state: AccountState): AccountState {
   return { balanceCents: state.balanceCents, positions: state.positions.map((position) => ({ ...position })) };

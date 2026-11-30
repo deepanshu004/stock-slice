@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { AccountPosition } from "./account.js";
-import { orderExecution, type Order } from "./order.js";
+import type { AccountPosition } from "../types/account.js";
+import { orderExecution } from "./order.js";
+import type { Order } from "../types/order.js";
 
 export function createSellOrder(positions: AccountPosition[], now = new Date()): Order {
   const proceedsCents = positions.map(({ quantity, price }) => Math.round(quantity * price * 100));

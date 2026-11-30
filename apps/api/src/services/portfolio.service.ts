@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { CreatePortfolioInput, Portfolio } from "../domain/portfolio.js";
+import type { CreatePortfolioInput, Portfolio } from "../types/portfolio.js";
 import type { PortfolioStore } from "../store/portfolio-store.js";
 
 export class PortfolioService {

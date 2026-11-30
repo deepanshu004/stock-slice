@@ -1,5 +1,5 @@
-import type { AccountPosition, Position, TopUpInput, Wallet } from "../domain/account.js";
-import type { Order, SellOrderInput, SharePrecision } from "../domain/order.js";
+import type { AccountPosition, Position, TopUpInput, Wallet } from "../types/account.js";
+import type { Order, SellOrderInput, SharePrecision } from "../types/order.js";
 import { shareQuantityUnits } from "../domain/share-quantity.js";
 import { HttpError } from "../errors/http-error.js";
 import type { AccountStore } from "../store/account-store.js";

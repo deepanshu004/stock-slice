@@ -1,5 +1,6 @@
 import { DateTime } from "luxon";
-import { createOrder, type PlaceOrderInput, type Order, type SharePrecision } from "../domain/order.js";
+import { createOrder } from "../domain/order.js";
+import type { PlaceOrderInput, Order, SharePrecision } from "../types/order.js";
 import { createSellOrder } from "../domain/sell-order.js";
 import type { OrderStore } from "../store/order-store.js";
 import type { AccountService } from "./account.service.js";

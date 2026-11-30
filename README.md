@@ -137,7 +137,8 @@ apps/api/src/
 ├── routes/         # Resource paths, methods, and route middleware
 ├── controllers/    # Request validation and HTTP responses
 ├── services/       # Coordinate domain logic and persistence
-├── domain/         # Domain types, allocation, and scheduling rules
+├── domain/         # Allocation, share-quantity, and scheduling rules
+├── types/          # Shared account, order, and portfolio types
 ├── schemas/        # Zod request schemas
 ├── store/          # In-memory account, order, and portfolio persistence
 ├── middleware/     # Logging, cache control, and rate limiting
