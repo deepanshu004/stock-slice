@@ -1,17 +1,21 @@
 import type { AccountState } from "../types/index.js";
 
+/** Copies the account and each position so callers cannot change stored state through a snapshot. */
 function copyState(state: AccountState): AccountState {
   return { balanceCents: state.balanceCents, positions: state.positions.map((position) => ({ ...position })) };
 }
 
+/** Owns the in-memory wallet and positions, exposing copies and prepared updates instead of direct mutation. */
 export class AccountStore {
   private state: AccountState = { balanceCents: 0, positions: [] };
 
+  /** Returns a copy for reading or preparing changes without mutating the live account. */
   snapshot(): AccountState {
     return copyState(this.state);
   }
 
   // Validate and copy before order history changes. The returned commit only swaps prepared state.
+  /** Validates and copies a candidate account state. Returns a function that applies it later; calling prepare alone changes nothing. */
   prepare(state: AccountState): () => void {
     if (!Number.isSafeInteger(state.balanceCents) || state.balanceCents < 0) {
       throw new RangeError("Wallet balance must be a nonnegative safe integer in cents");

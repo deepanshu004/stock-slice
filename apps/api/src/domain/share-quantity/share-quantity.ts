@@ -1,4 +1,5 @@
 // Convert the decimal representation directly so valid fractional shares do not fail on binary multiplication error.
+/** Converts shares into exact integer units (0.125 becomes 125 at precision 3). Returns undefined for unsupported precision or unsafe quantities. */
 export function shareQuantityUnits(quantity: number, precision: number): number | undefined {
   if (!Number.isFinite(quantity) || quantity < 0 || !Number.isInteger(precision) || precision < 0 || precision > 10) {
     return undefined;

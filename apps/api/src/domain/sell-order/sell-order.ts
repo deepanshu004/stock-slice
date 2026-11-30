@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { AccountPosition, Order } from "../../types/index.js";
 import { orderExecution } from "../order/order.js";
 
+/** Builds a sell order from checked positions, rounding each stock’s proceeds to cents. Does not mutate account state. */
 export function createSellOrder(positions: AccountPosition[], now = new Date()): Order {
   const proceedsCents = positions.map(({ quantity, price }) => Math.round(quantity * price * 100));
   const totalCents = proceedsCents.reduce((total, cents) => total + cents, 0);

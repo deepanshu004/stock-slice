@@ -8,6 +8,7 @@ import { createPortfolioRouter } from "./portfolio.routes.js";
 import { createWalletRouter } from "./wallet.routes.js";
 import { createPositionRouter } from "./position.routes.js";
 
+/** Configuration and service instances shared by the API resource routers. */
 interface ApiRouterDependencies {
   config: AppConfig;
   orderService: OrderService;
@@ -15,6 +16,7 @@ interface ApiRouterDependencies {
   accountService: AccountService;
 }
 
+/** Mounts each resource router under its API path using the supplied services. */
 export function createApiRouter({ config, orderService, portfolioService, accountService }: ApiRouterDependencies): Router {
   const router = Router();
 

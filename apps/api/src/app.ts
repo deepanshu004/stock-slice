@@ -8,6 +8,7 @@ import { createApiRouter } from "./routes/index.js";
 import { OrderService, PortfolioService, AccountService } from "./services/index.js";
 import { OrderStore, PortfolioStore, AccountStore } from "./store/index.js";
 
+/** Optional configuration and stores supplied when building an app, allowing tests to use isolated state. */
 interface AppDependencies {
   config?: AppConfig;
   orderStore?: OrderStore;
@@ -15,6 +16,7 @@ interface AppDependencies {
   accountStore?: AccountStore;
 }
 
+/** Builds an Express app with its middleware, services, and routes. Fresh default stores isolate each app instance. */
 export function createApp({
   config: appConfig = config,
   orderStore = new OrderStore(),

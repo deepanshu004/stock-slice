@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { DateTime } from "luxon";
 import type { CreateOrderInput, Order, OrderAllocation, SharePrecision } from "../../types/index.js";
 
+/** Finds the next weekday 09:30 in New York and returns UTC. Handles daylight saving; exchange holidays are not modeled. */
 export function nextMarketOpen(now: Date): string {
   const localNow = DateTime.fromJSDate(now, { zone: "utc" }).setZone("America/New_York");
   let marketOpen = localNow.startOf("day").set({ hour: 9, minute: 30 });
@@ -14,6 +15,7 @@ export function nextMarketOpen(now: Date): string {
   return marketOpen.toUTC().toISO() ?? "";
 }
 
+/** Completes weekday orders immediately at any hour; schedules weekend orders for Monday at 09:30 New York time. */
 export function orderExecution(now: Date): Pick<Order, "executionAt" | "status"> {
   const weekend = DateTime.fromJSDate(now, { zone: "America/New_York" }).weekday > 5;
   return {
@@ -22,11 +24,13 @@ export function orderExecution(now: Date): Pick<Order, "executionAt" | "status">
   };
 }
 
+/** Calculates portfolio allocations and fractional shares without modifying wallet, positions, or history. Callers validate the input first. */
 export function createOrder(input: CreateOrderInput, precision: SharePrecision, now = new Date()): Order {
   if (!Number.isInteger(precision) || precision < 0 || precision > 10) {
     throw new RangeError("Share precision must be an integer from 0 to 10");
   }
 
+  // Split integer cents first, then give leftover cents to the largest fractional remainders.
   const totalCents = Math.round(input.amount * 100);
   const totalWeight = input.portfolio.holdings.reduce((total, holding) => total + holding.allocationPercent, 0);
   const rawCents = input.portfolio.holdings.map((holding) => totalCents * holding.allocationPercent / totalWeight);
@@ -46,6 +50,7 @@ export function createOrder(input: CreateOrderInput, precision: SharePrecision, 
     const amount = amountCents / 100;
     const price = holding.marketPrice ?? 100;
     const scale = 10 ** precision;
+    // Round shares down so a stock purchase stays within its allocated dollars.
     const shares = Math.floor((amount / price) * scale + 1e-10) / scale;
     const estimatedTradeValue = Math.round(shares * price * 100) / 100;
 

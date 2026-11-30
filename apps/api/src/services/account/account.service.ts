@@ -3,17 +3,21 @@ import { shareQuantityUnits } from "../../domain/index.js";
 import { HttpError } from "../../errors/index.js";
 import type { AccountStore } from "../../store/index.js";
 
+/** Applies wallet and ownership rules and prepares account changes before they are committed. */
 export class AccountService {
   private readonly scale: number;
 
+  /** Receives the dependencies and settings this instance needs. */
   constructor(private readonly store: AccountStore, private readonly sharePrecision: SharePrecision) {
     this.scale = 10 ** sharePrecision;
   }
 
+  /** Converts the internal balance in cents into the public USD wallet response. */
   wallet(): Wallet {
     return { balance: this.store.snapshot().balanceCents / 100, currency: "USD", paymentMode: "demo" };
   }
 
+  /** Adds a value rounded to cents to each owned position. */
   positions(): Position[] {
     return this.store.snapshot().positions.map((position) => ({
       ...position,
@@ -21,6 +25,7 @@ export class AccountService {
     }));
   }
 
+  /** Adds simulated funds with safe-integer checks and commits the updated balance. */
   topUp(input: TopUpInput): Wallet {
     const state = this.store.snapshot();
     state.balanceCents = this.addCents(state.balanceCents, Math.round(input.amount * 100));
@@ -28,6 +33,7 @@ export class AccountService {
     return this.wallet();
   }
 
+  /** Checks funds and share limits, then returns a commit function that debits the full requested amount, including reported rounding residuals. */
   prepareBuy(order: Order): () => void {
     const state = this.store.snapshot();
     const amountCents = Math.round(order.amount * 100);
@@ -49,6 +55,7 @@ export class AccountService {
     return this.store.prepare(state);
   }
 
+  /** Checks ownership and quantities, calculates proceeds, and returns sold positions plus a deferred commit function. */
   prepareSell(input: SellOrderInput): { positions: AccountPosition[]; commit: () => void } {
     const state = this.store.snapshot();
     const owned = new Map(state.positions.map((position) => [position.symbol, position]));
@@ -74,6 +81,7 @@ export class AccountService {
     return { positions, commit: this.store.prepare(state) };
   }
 
+  /** Adds cents while rejecting negative amounts or totals beyond JavaScript’s safe integer range. */
   private addCents(balanceCents: number, amountCents: number): number {
     const total = balanceCents + amountCents;
     if (!Number.isSafeInteger(amountCents) || amountCents < 0 || !Number.isSafeInteger(total) || total < 0) {
@@ -82,6 +90,7 @@ export class AccountService {
     return total;
   }
 
+  /** Converts shares into integer units, throwing an application error when the quantity is unsupported. */
   private quantityUnits(quantity: number): number {
     const units = shareQuantityUnits(quantity, this.sharePrecision);
     if (units === undefined) {

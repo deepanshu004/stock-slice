@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
 
+/** Logs the method, path, status, and elapsed time when a response finishes. */
 export const requestLogger: RequestHandler = (request, response, next) => {
   const startedAt = process.hrtime.bigint();
   response.on("finish", () => {

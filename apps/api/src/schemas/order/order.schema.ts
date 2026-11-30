@@ -3,8 +3,10 @@ import { shareQuantityUnits } from "../../domain/index.js";
 import { portfolioSchema } from "../portfolio.schema.js";
 import { moneyAmountSchema } from "../money.schema.js";
 
+/** Accepts an optional valid YYYY-MM-DD calendar date for testing order scheduling. */
 const simulationDateSchema = z.iso.date("Test order date must be a valid calendar date in YYYY-MM-DD format").optional();
 
+/** Validates the portfolio-based calculation input; actual HTTP sells use the separate quantity-based schema. */
 export const createOrderSchema = z.object({
   type: z.enum(["BUY", "SELL"]),
   amount: z.number().positive().max(1_000_000_000).refine(
@@ -15,8 +17,10 @@ export const createOrderSchema = z.object({
   simulationDate: simulationDateSchema,
 }).strict();
 
+/** Requires a BUY request with a valid dollar amount and portfolio. */
 export const buyOrderSchema = createOrderSchema.extend({ type: z.literal("BUY"), amount: moneyAmountSchema });
 
+/** Builds runtime validation for quantity-based sells using the configured share precision and unique stock symbols. */
 export function createSellOrderSchema(sharePrecision: number) {
   return z.object({
     type: z.literal("SELL"),
@@ -36,6 +40,7 @@ export function createSellOrderSchema(sharePrecision: number) {
   });
 }
 
+/** Chooses the buy or sell validation rules from the request’s type field. */
 export function createPlaceOrderSchema(sharePrecision: number) {
   return z.discriminatedUnion("type", [buyOrderSchema, createSellOrderSchema(sharePrecision)]);
 }

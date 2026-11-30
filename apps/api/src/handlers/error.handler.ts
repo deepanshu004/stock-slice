@@ -2,6 +2,7 @@ import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 import { HttpError } from "../errors/index.js";
 
+/** Converts expected application errors, validation failures, malformed JSON, and unexpected errors into consistent HTTP responses. */
 export const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
   if (error instanceof HttpError) {
     response.status(error.status).json({ error: { code: error.code, message: error.message } });
